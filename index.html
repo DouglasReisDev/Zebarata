@@ -1,376 +1,716 @@
-.campo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-input{flex:1 1 220px;font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:14px;border:3px solid var(--ouro);
-background:rgba(255,255,255,.08);color:var(--creme);outline:none}
-input::placeholder{color:rgba(255,243,214,.55)}
-input:focus-visible,button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
-button{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;
-background:linear-gradient(135deg,var(--rosa),var(--ouro));color:#2a0a3a;transition:transform .15s}
-button:active{transform:scale(.95)}
-button.sec{background:rgba(255,255,255,.12);color:var(--creme)}
-#festa{display:none}
-#nome{font-size:clamp(2.4rem,11vw,4.6rem);font-weight:800;line-height:1;color:var(--ouro);
-text-shadow:0 0 24px rgba(255,61,139,.6);margin:6px 0 14px;word-break:break-word}
-#msg{font-size:clamp(1.1rem,4vw,1.4rem);line-height:1.5;min-height:9em;white-space:pre-wrap}
-.acoes{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.acoes button{background:rgba(255,255,255,.12);color:var(--creme);font-size:1rem;padding:8px 16px}
-.barata{position:fixed;left:0;top:0;z-index:5;width:56px;height:28px;cursor:pointer}
-.barata svg{display:block;width:100%;height:100%}
-.pernas{transform-box:fill-box;transform-origin:center;animation:perna .1s infinite alternate}
-@keyframes perna{to{transform:scaleX(.82) translateX(1.5px)}}
-.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
-.barra{height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidd<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1146">
+<meta name="description" content="Uma surpresa de aniversário para o Zé Barata!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Feliz aniversário, Zé Barata! 🪳">
+<meta property="og:description" content="Tem uma surpresa esperando por você. Cuidado com as baratas!">
 <title>Feliz Aniversário, Zé Barata! 🪳</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪳%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+
 <style>
-:root{--noite:#1b1146;--noite2:#3a1670;--ouro:#ffb703;--rosa:#ff3d8b;--turq:#2ec4b6;--creme:#fff3d6}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--creme);overflow-x:hidden;
-background:radial-gradient(ellipse at 50% 120%,var(--noite2),var(--noite) 70%);
-display:flex;padding:20px}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-#baloes{position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
-.balao{position:absolute;bottom:-140px;width:56px;height:70px;border-radius:50% 50% 48% 48%;
-pointer-events:auto;cursor:pointer;animation:subir linear forwards;box-shadow:inset -8px -10px 0 rgba(0,0,0,.14),inset 8px 8px 0 rgba(255,255,255,.22)}
-.balao::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:rgba(255,243,214,.5);transform:translateX(-50%)}
-.balao::before{content:"";position:absolute;left:50%;top:97%;border:6px solid transparent;border-bottom-color:inherit;transform:translateX(-50%)}
-@keyframes subir{to{transform:translateY(calc(-100vh - 300px)) translateX(var(--dx))}}
-main{position:relative;z-index:4;width:min(560px,100%);text-align:center;margin:auto}
-h1{font-size:clamp(2rem,8vw,3.2rem);font-weight:800;line-height:1.1;color:var(--ouro)}
-.sub{margin:10px 0 22px;opacity:.85;font-size:1.1rem}
-en;margin:6px auto 0;max-width:360px}
-.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--ouro),var(--rosa));transition:width 3s linear}
-#bolo{width:220px;margin:16px auto 0}
-.velas{display:flex;justify-content:space-around;padding:0 16px}
-.vela{position:relative;display:block;width:12px;height:36px;border-radius:3px;cursor:pointer;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--rosa) 6px 12px)}
-.vela::after{content:"";position:absolute;inset:-26px -10px 0}
-.vela b{position:absolute;left:50%;top:-20px;width:12px;height:18px;margin-left:-6px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff 15%,var(--ouro) 55%,#ff6a00);box-shadow:0 0 16px var(--ouro);animation:chama .3s infinite alternate}
-.vela.off b{display:none}
-.bolo{height:66px;border-radius:12px;background:linear-gradient(var(--creme) 0 24%,#c0457a 24% 62%,#7a2a54 62%);box-shadow:0 8px 0 var(--noite2)}
-@keyframes chama{to{transform:scaleY(1.25) rotate(7deg)}}
-.piada{position:fixed;z-index:6;max-width:220px;padding:8px 12px;border-radius:12px;background:var(--creme);color:#2a0a3a;font-weight:700;pointer-events:none;animation:flutua 2.6s ease-out forwards}
-@keyframes flutua{from{transform:translateY(0) scale(.6);opacity:0}15%{transform:scale(1);opacity:1}to{transform:translateY(-70px);opacity:0}}
-@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.balao{animation-duration:20s!important}.pop{animation:none}}
+/* =========================================================
+   1. Variáveis e base
+   ========================================================= */
+:root {
+  --noite: #1b1146;
+  --noite-2: #3a1670;
+  --ouro: #ffb703;
+  --rosa: #ff3d8b;
+  --turquesa: #2ec4b6;
+  --creme: #fff3d6;
+  --roxo-escuro: #2a0a3a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  overflow-x: hidden;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  color: var(--creme);
+  background: radial-gradient(ellipse at 50% 120%, var(--noite-2), var(--noite) 70%) fixed;
+}
+
+:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 2px; }
+
+/* =========================================================
+   2. Camadas (z-index): balões < canvas < conteúdo < baratas < piadas
+   ========================================================= */
+#baloes { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+#fx     { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+
+main {
+  position: relative;
+  z-index: 4;
+  width: min(560px, 100%);
+  margin: auto;
+  text-align: center;
+  pointer-events: none;          /* deixa tocar nos balões que passam atrás do texto */
+}
+main button { pointer-events: auto; }
+
+/* =========================================================
+   3. Texto e botões
+   ========================================================= */
+h1 {
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ouro);
+}
+
+.sub { margin: 10px 0 22px; font-size: 1.1rem; opacity: .85; }
+
+.btn {
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--roxo-escuro);
+  background: linear-gradient(135deg, var(--rosa), var(--ouro));
+  transition: transform .15s;
+}
+.btn:active { transform: scale(.95); }
+.btn-sec { padding: 8px 16px; font-size: 1rem; color: var(--creme); background: rgba(255, 255, 255, .12); }
+
+/* =========================================================
+   4. Suspense
+   ========================================================= */
+.barra {
+  max-width: 360px;
+  height: 14px;
+  margin: 6px auto 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .15);
+}
+.barra i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--turquesa), var(--ouro), var(--rosa));
+}
+#suspense:not([hidden]) .barra i { animation: encher 3s linear forwards; }
+
+/* =========================================================
+   5. Festa: nome, mensagem e bolo
+   ========================================================= */
+#nome {
+  margin: 6px 0 14px;
+  font-size: clamp(2.4rem, 11vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ouro);
+  text-shadow: 0 0 24px rgba(255, 61, 139, .6);
+  word-break: break-word;
+  animation: pop .7s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+#msg {
+  min-height: 9em;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+#bolo { width: 220px; margin: 16px auto 0; }
+#soprar { margin-top: 14px; }
+
+.velas { display: flex; justify-content: space-around; padding: 0 16px; }
+
+.vela {
+  position: relative;
+  width: 12px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  background: repeating-linear-gradient(45deg, #fff 0 6px, var(--rosa) 6px 12px);
+}
+.vela::after { content: ""; position: absolute; inset: -26px -10px 0; }   /* aumenta a área de toque */
+
+.chama {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 12px;
+  height: 18px;
+  margin-left: -6px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(#fff 15%, var(--ouro) 55%, #ff6a00);
+  box-shadow: 0 0 16px var(--ouro);
+  animation: chama .3s infinite alternate;
+}
+.vela.apagada .chama { display: none; }
+
+.bolo-corpo {
+  height: 66px;
+  border-radius: 12px;
+  background: linear-gradient(var(--creme) 0 24%, #c0457a 24% 62%, #7a2a54 62%);
+  box-shadow: 0 8px 0 var(--noite-2);
+}
+
+/* =========================================================
+   6. Elementos animados criados pelo JavaScript
+   ========================================================= */
+.balao {
+  --cor: #fff;
+  --dx: 0px;
+  --dur: 10s;
+  position: absolute;
+  bottom: -140px;
+  width: 56px;
+  height: 70px;
+  border-radius: 50% 50% 48% 48%;
+  cursor: pointer;
+  pointer-events: auto;
+  background: var(--cor);
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, .14), inset 8px 8px 0 rgba(255, 255, 255, .22);
+  animation: subir var(--dur) linear forwards;
+}
+.balao::before {                 /* nozinho */
+  content: "";
+  position: absolute;
+  top: 97%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-bottom-color: var(--cor);
+  transform: translateX(-50%);
+}
+.balao::after {                  /* fio */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 60px;
+  background: rgba(255, 243, 214, .5);
+  transform: translateX(-50%);
+}
+
+.barata { position: fixed; top: 0; left: 0; z-index: 5; width: 56px; height: 28px; cursor: pointer; }
+.barata svg { display: block; width: 100%; height: 100%; }
+.pernas { transform-box: fill-box; transform-origin: center; animation: perna .1s infinite alternate; }
+
+.piada {
+  position: fixed;
+  z-index: 6;
+  max-width: 220px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--roxo-escuro);
+  background: var(--creme);
+  pointer-events: none;
+  animation: flutua 2.6s ease-out forwards;
+}
+
+/* =========================================================
+   7. Animações
+   ========================================================= */
+@keyframes subir  { to { transform: translate(var(--dx), calc(-100vh - 300px)); } }
+@keyframes encher { to { width: 100%; } }
+@keyframes pop    { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes chama  { to { transform: scaleY(1.25) rotate(7deg); } }
+@keyframes perna  { to { transform: scaleX(.82) translateX(1.5px); } }
+@keyframes flutua {
+  from { transform: translateY(0) scale(.6); opacity: 0; }
+  15%  { transform: scale(1); opacity: 1; }
+  to   { transform: translateY(-70px); opacity: 0; }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .balao { animation-duration: 20s !important; }
+  #nome, .chama, .pernas { animation: none; }
+}
 </style>
 </head>
+
 <body>
-<div id="baloes"></div>
-<canvas id="fx"></canvas>
+<!-- Camadas de efeitos (decorativas) -->
+<div id="baloes" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <main>
+  <!-- 1. Tela inicial -->
   <section id="inicio">
     <h1>Tem uma surpresa para o Zé Barata! 🎁</h1>
     <p class="sub">Cuidado com as baratas… clique para abrir!</p>
-    <div class="campo">
-      <button id="sim">Abrir a surpresa</button>
-    </div>
+    <button id="sim" class="btn" type="button">Abrir a surpresa</button>
   </section>
 
-  <section id="suspense" style="display:none">
+  <!-- 2. Suspense -->
+  <section id="suspense" hidden aria-live="polite">
     <h1>Procurando o Zé Barata… 🔦</h1>
     <p class="sub" id="susTxt"></p>
-    <div class="barra"><i id="barraI"></i></div>
+    <div class="barra"><i></i></div>
   </section>
 
-  <section id="festa">
-    <h1 id="titulo">Parabéns,</h1>
+  <!-- 3. Festa -->
+  <section id="festa" hidden>
+    <h1 id="titulo"></h1>
     <div id="nome"></div>
     <p id="msg"></p>
     <div id="bolo"></div>
     <p class="sub" id="boloTxt"></p>
-    <div class="acoes">
-      <button id="soprar">Soprar velas 🎤</button>
-    </div>
+    <button id="soprar" class="btn btn-sec" type="button">Soprar velas 🎤</button>
   </section>
 </main>
 
+<noscript>Ative o JavaScript para ver a surpresa. 🎉</noscript>
+
 <script>
-/* ===== Se quiser usar um MP3 real, coloque o arquivo na pasta e escreva aqui: "parabens.mp3" ===== */
-const ARQUIVO_MUSICA = "";
+"use strict";
 
-const $ = id => document.getElementById(id);
-const cores = ["#ff3d8b","#ffb703","#2ec4b6","#8f5bff","#ff7b3d","#4cc9f0"];
-const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* =====================================================================
+   CONFIGURAÇÃO: edite aqui, sem mexer no resto do código
+   ===================================================================== */
+const CONFIG = {
+  nome: "Zé Barata",
+  titulo: "Feliz aniversário,",
+  mensagem:
+    "Hoje o dia é todo seu, {nome}! 🎂\n\n" +
+    "Que sua vida seja cheia de alegria, saúde e paz. Que cada sonho vire realidade " +
+    "e que este novo ano traga conquistas, boas risadas e pessoas queridas por perto.\n\n" +
+    "Você merece tudo de melhor! 🎉✨",
+  falaHindi: "Janmadin mubarak ho, {nome}!",
+  musicaArquivo: "",        // para usar um MP3 de verdade, coloque o arquivo na pasta e escreva o nome aqui: "parabens.mp3"
+  velas: 5,
+  cores: ["#ff3d8b", "#ffb703", "#2ec4b6", "#8f5bff", "#ff7b3d", "#4cc9f0"],
+  suspense: [
+    "Procurando o Zé no meio das baratas… 🪳",
+    "Espantando as baratas… 🩴",
+    "Preparando o bolo… 🎂",
+    "Quase lá… 🥁",
+  ],
+  piadas: [                 // troque pelas piadas reais da família!
+    "Zé Barata sobrevive a tudo! 🪳",
+    "Cuidado: já tem barata na festa! 😱",
+    "Quem paga o bolo é o Zé! 🍰",
+    "Nenhum chinelo conseguiu te pegar até hoje 🩴",
+    "Hoje pode tudo, menos dividir o bolo 🎂",
+    "Idade é só número… um número bem grande 😂",
+  ],
+};
 
-/* ---------- Mensagem ---------- */
-function mensagem(n){
-  return `${n ? "Hoje o dia é todo seu, " + n + "!" : "Hoje não é o seu dia, e sim do aniversariante!"} 🎂\n\nQue sua vida seja cheia de alegria, saúde e paz. Que cada sonho vire realidade e que este novo ano traga conquistas, boas risadas e pessoas queridas por perto.\n\nVocê merece tudo de melhor! 🎉✨`;
-}
-let digitando;
-function digitar(texto){
-  clearInterval(digitando);
-  const el = $("msg"); el.textContent = ""; let i = 0;
-  digitando = setInterval(()=>{ el.textContent = texto.slice(0, ++i); if(i >= texto.length) clearInterval(digitando); }, 35);
-}
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const rand = (min, max) => min + Math.random() * (max - min);
+const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+const escalonar = (fn, vezes, passo) => { for (let i = 0; i < vezes; i++) setTimeout(fn, i * passo); };
+const reduzirMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- Balões ---------- */
-function balao(){
-  const b = document.createElement("div");
-  b.className = "balao";
-  const c = cores[Math.random()*cores.length|0];
-  b.style.background = c; b.style.borderBottomColor = c;
-  b.style.left = Math.random()*(innerWidth-60) + "px";
-  b.style.setProperty("--dx", (Math.random()*160-80) + "px");
-  b.style.animationDuration = (7 + Math.random()*6) + "s";
-  b.addEventListener("pointerdown", e=>{
-    const r = b.getBoundingClientRect();
-    explodir(r.left+28, r.top+35, c, 40); piada(r.left, r.top);
-    b.remove();
-  });
-  b.addEventListener("animationend", ()=>b.remove());
-  $("baloes").appendChild(b);
-}
-let chuva;
-function iniciarBaloes(){
-  clearInterval(chuva);
-  for(let i=0;i<10;i++) setTimeout(balao, i*150);
-  chuva = setInterval(balao, 550);
-}
+/* =====================================================================
+   SOM: música "parabéns" em estilo indiano (sintetizada) e efeitos
+   ===================================================================== */
+const Som = (() => {
+  const NOTAS = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  const MELODIA = [
+    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
+    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
+    ["G4", .75], ["G4", .25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
+    ["F5", .75], ["F5", .25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 2],
+  ];
+  const BATIDA = .5;        // segundos por tempo
+  const VOLUME = .8;
 
-/* ---------- Explosões (canvas) ---------- */
-const cv = $("fx"), ctx = cv.getContext("2d");
-let parts = [];
-function ajustar(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
-addEventListener("resize", ajustar); ajustar();
+  let ctx, saida, arquivo, tocando = false, timerFala, timerLoop;
 
-function explodir(x, y, cor, n=70){
-  for(let i=0;i<n;i++){
-    const a = Math.random()*Math.PI*2, v = 1.5 + Math.random()*5;
-    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor:cor||cores[Math.random()*cores.length|0],r:2+Math.random()*2.5});
+  function contexto() {
+    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
   }
-}
-function confete(){
-  for(let i=0;i<90;i++) parts.push({x:Math.random()*innerWidth,y:-10,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,vida:1.6,cor:cores[Math.random()*cores.length|0],r:3+Math.random()*3,conf:true});
-}
-function loop(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  parts = parts.filter(p=>p.vida>0);
-  for(const p of parts){
-    p.x += p.vx; p.y += p.vy;
-    if(!p.conf){ p.vy += .06; p.vx *= .99; }
-    p.vida -= p.conf ? .004 : .014;
-    ctx.globalAlpha = Math.max(0, Math.min(1, p.vida));
-    ctx.fillStyle = p.cor;
-    ctx.fillRect(p.x, p.y, p.r*(p.conf?1.6:1), p.r);
+
+  /* Gera um som: oscilador -> (filtro) -> envelope de volume -> destino */
+  function voz({ tipo, f, f2, glide, t, dur, pico, ataque = 0, filtro, destino }) {
+    const c = contexto(), osc = c.createOscillator(), g = c.createGain();
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(f, t);
+    if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + glide);
+    if (ataque) {
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(pico, t + ataque);
+    } else {
+      g.gain.setValueAtTime(pico, t);
+    }
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+
+    let no = osc;
+    if (filtro) {
+      const bp = c.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = filtro; bp.Q.value = 1.4;
+      osc.connect(bp); no = bp;
+    }
+    no.connect(g).connect(destino || c.destination);
+    osc.start(t); osc.stop(t + dur + .02);
   }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(loop);
-}
-loop();
 
-let fogos;
-function iniciarFogos(){
-  clearInterval(fogos);
-  const lancar = ()=>explodir(innerWidth*(.15+Math.random()*.7), innerHeight*(.12+Math.random()*.4));
-  for(let i=0;i<4;i++) setTimeout(lancar, i*250);
-  fogos = setInterval(lancar, 900);
-}
+  const sitar   = (f, t, d) => voz({ tipo: "sawtooth", f: f * .94, f2: f, glide: .06, t, dur: d * .95, pico: .35, ataque: .01, filtro: f * 2.5, destino: saida });
+  const tanpura = (f, t, d) => voz({ tipo: "triangle", f, t, dur: d, pico: .12, ataque: .05, destino: saida });
+  const tabla   = (t, grave) => voz({ tipo: "sine", f: grave ? 150 : 330, f2: grave ? 70 : 220, glide: .14, t, dur: .2, pico: grave ? .55 : .3, destino: saida });
 
-/* ---------- Música: parabéns em estilo indiano (sintetizada) ---------- */
-let audio, mestre, tocando = false, mudo = false, timerMusica, arq;
-const N = {G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-const melodia = [
- ["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
- ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
- ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
- ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2]
-];
-const BATIDA = .5; // segundos por tempo
-
-function sitar(f, t, dur){
-  const o = audio.createOscillator(), g = audio.createGain(), bp = audio.createBiquadFilter();
-  o.type = "sawtooth";
-  o.frequency.setValueAtTime(f*.94, t);                 // meend: desliza até a nota
-  o.frequency.exponentialRampToValueAtTime(f, t+.06);
-  bp.type = "bandpass"; bp.frequency.value = f*2.5; bp.Q.value = 1.4;
-  g.gain.setValueAtTime(.0001, t);
-  g.gain.exponentialRampToValueAtTime(.35, t+.01);
-  g.gain.exponentialRampToValueAtTime(.0001, t+dur*.95);
-  o.connect(bp).connect(g).connect(mestre);
-  o.start(t); o.stop(t+dur);
-}
-function tanpura(f, t, dur){
-  const o = audio.createOscillator(), g = audio.createGain();
-  o.type = "triangle"; o.frequency.value = f;
-  g.gain.setValueAtTime(.0001, t);
-  g.gain.exponentialRampToValueAtTime(.12, t+.05);
-  g.gain.exponentialRampToValueAtTime(.0001, t+dur);
-  o.connect(g).connect(mestre); o.start(t); o.stop(t+dur);
-}
-function tabla(t, grave){
-  const o = audio.createOscillator(), g = audio.createGain();
-  o.type = "sine";
-  o.frequency.setValueAtTime(grave?150:330, t);
-  o.frequency.exponentialRampToValueAtTime(grave?70:220, t+.14);
-  g.gain.setValueAtTime(grave?.55:.3, t);
-  g.gain.exponentialRampToValueAtTime(.0001, t+.2);
-  o.connect(g).connect(mestre); o.start(t); o.stop(t+.22);
-}
-function falar(nome){
-  if(!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance("Janmadin mubarak ho" + (nome ? ", " + nome : "") + "!");
-  u.lang = "hi-IN"; u.rate = .9; u.volume = mudo ? 0 : 1;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-}
-function tocar(nome){
-  parar();
-  if(ARQUIVO_MUSICA){
-    arq = new Audio(ARQUIVO_MUSICA); arq.loop = true; arq.muted = mudo; arq.play().catch(()=>{});
-    tocando = true; return;
+  function falar() {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(CONFIG.falaHindi.replaceAll("{nome}", CONFIG.nome));
+    u.lang = "hi-IN"; u.rate = .9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-  audio.resume();
-  mestre = audio.createGain(); mestre.gain.value = mudo ? 0 : .8; mestre.connect(audio.destination);
-  const inicio = audio.currentTime + .1;
-  let t = inicio;
-  tanpura(130.81, inicio, 28); tanpura(196, inicio+.5, 28); tanpura(130.81, inicio+14, 14);
-  for(const [nota, d] of melodia){ sitar(N[nota], t, d*BATIDA); t += d*BATIDA; }
-  const total = t - inicio;
-  for(let b=0; b<total/BATIDA; b++){ tabla(inicio+b*BATIDA, b%2===0); if(b%4===3) tabla(inicio+b*BATIDA+BATIDA/2, false); }
-  tocando = true;
-  setTimeout(()=>falar(nome), total*1000 - 300);
-  timerMusica = setTimeout(()=>{ if(tocando) tocar(nome); }, total*1000 + 4000);
-}
-function parar(){
-  tocando = false; clearTimeout(timerMusica);
-  if(mestre){ try{ mestre.disconnect(); }catch(e){} }
-  if(arq){ arq.pause(); arq = null; }
-  if("speechSynthesis" in window) speechSynthesis.cancel();
-}
 
-/* ---------- Sons de zoeira ---------- */
-function ctxA(){ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); return audio; }
-function bip(f, t, d, tipo, v){
-  const a = ctxA(), o = a.createOscillator(), g = a.createGain();
-  o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f*.7, t+d);
-  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+.02);
-}
-function buzina(){ if(mudo) return; const t = ctxA().currentTime; bip(220,t,.3,"sawtooth",.25); bip(165,t+.25,.5,"sawtooth",.25); }
-function risada(){ if(mudo) return; const t = ctxA().currentTime; for(let i=0;i<6;i++) bip(520-i*25, t+i*.13, .1, "square", .15); }
-function aplauso(){
-  if(mudo) return; const a = ctxA(), t = a.currentTime;
-  for(let i=0;i<16;i++){
-    const b = a.createBuffer(1, a.sampleRate*.05, a.sampleRate), d = b.getChannelData(0);
-    for(let k=0;k<d.length;k++) d[k] = (Math.random()*2-1)*(1-k/d.length);
-    const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = .35;
-    s.connect(g).connect(a.destination); s.start(t + i*.07 + Math.random()*.05);
+  function parar() {
+    tocando = false;
+    clearTimeout(timerFala); clearTimeout(timerLoop);
+    try { saida?.disconnect(); } catch {}
+    arquivo?.pause(); arquivo = null;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
   }
-}
 
-/* ---------- Suspense ---------- */
-const checando = ["Procurando o Zé no meio das baratas… 🪳","Espantando as baratas… 🩴","Preparando o bolo… 🎂","Quase lá… 🥁"];
-function iniciar(modo){
-  ctxA();
-  if("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
-  $("inicio").style.display = "none"; $("suspense").style.display = "block";
-  const bar = $("barraI"); bar.style.width = "0"; void bar.offsetWidth; bar.style.width = "100%";
-  let i = 0; $("susTxt").textContent = checando[0];
-  const t = setInterval(()=>{
-    $("susTxt").textContent = checando[++i % checando.length];
-    if(!mudo) bip(300 + i*60, ctxA().currentTime, .08, "square", .1);
-  }, 750);
-  setTimeout(()=>{ clearInterval(t); $("suspense").style.display = "none"; festa(modo); }, 3200);
-}
+  return {
+    /* Chamar dentro de um clique: libera o áudio e a voz no celular */
+    preparar() {
+      contexto();
+      if ("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    },
+    contexto,
 
-/* ---------- Piadas nos balões (troque pelas piadas reais do grupo!) ---------- */
-const piadas = [
-  "Zé Barata sobrevive a tudo! 🪳",
-  "Cuidado: já tem barata na festa! 😱",
-  "Quem paga o bolo é o Zé! 🍰",
-  "Nenhum chinelo conseguiu te pegar até hoje 🩴",
-  "Hoje pode tudo, menos dividir o bolo 🎂",
-  "Idade é só número… um número bem grande 😂"
-];
-function piada(x, y){
-  const p = document.createElement("div"); p.className = "piada";
-  p.textContent = piadas[Math.random()*piadas.length | 0];
-  p.style.left = Math.max(10, Math.min(x - 70, innerWidth - 230)) + "px";
-  p.style.top = Math.max(10, y - 20) + "px";
-  document.body.appendChild(p); setTimeout(()=>p.remove(), 2600);
-}
+    musica() {
+      parar();
+      tocando = true;
+      if (CONFIG.musicaArquivo) {
+        arquivo = new Audio(CONFIG.musicaArquivo);
+        arquivo.loop = true;
+        arquivo.play().catch(() => {});
+        return;
+      }
+      const c = contexto();
+      saida = c.createGain(); saida.gain.value = VOLUME; saida.connect(c.destination);
 
-/* ---------- Bolo com velas ---------- */
-function montarBolo(){
-  $("bolo").innerHTML = '<div class="velas">' + '<i class="vela"><b></b></i>'.repeat(5) + '</div><div class="bolo"></div>';
-  $("boloTxt").textContent = "Faça um pedido e apague as velas: toque nelas ou sopre no microfone 🎤";
-  document.querySelectorAll(".vela").forEach(v => v.onclick = ()=>{
-    if(v.classList.contains("off")) return;
-    v.classList.add("off"); if(!mudo) bip(900, ctxA().currentTime, .08, "sine", .15); checar();
-  });
-}
-function checar(){
-  if(document.querySelector(".vela:not(.off)")) return;
-  aplauso(); confete(); explodir(innerWidth/2, innerHeight*.5, null, 120);
-  $("boloTxt").textContent = "Pedido feito! Parabéns! 🎂✨";
-}
-function apagarTodas(){ document.querySelectorAll(".vela").forEach(v => v.classList.add("off")); checar(); }
-async function soprar(){
-  const volta = ()=>{ if(mestre) mestre.gain.value = mudo ? 0 : .8; };
-  try{
-    const s = await navigator.mediaDevices.getUserMedia({audio:true});
-    const a = ctxA(), an = a.createAnalyser(); an.fftSize = 512; a.createMediaStreamSource(s).connect(an);
-    const d = new Uint8Array(an.fftSize), t0 = Date.now();
-    if(mestre) mestre.gain.value = .08;
-    $("boloTxt").textContent = "Pode soprar! 💨";
-    (function ler(){
-      an.getByteTimeDomainData(d); let m = 0;
-      for(const v of d) m = Math.max(m, Math.abs(v - 128));
-      if(m > 100){ s.getTracks().forEach(x=>x.stop()); volta(); apagarTodas(); }
-      else if(Date.now() - t0 < 15000) requestAnimationFrame(ler);
-      else { s.getTracks().forEach(x=>x.stop()); volta(); $("boloTxt").textContent = "Não ouvi nada. Toque nas velas! 👆"; }
-    })();
-  }catch(e){ $("boloTxt").textContent = "Sem microfone: toque nas velas! 👆"; }
-}
-$("soprar").onclick = soprar;
+      const inicio = c.currentTime + .1;
+      let t = inicio;
+      tanpura(130.81, inicio, 28); tanpura(196, inicio + .5, 28); tanpura(130.81, inicio + 14, 14);
+      for (const [nota, tempos] of MELODIA) { sitar(NOTAS[nota], t, tempos * BATIDA); t += tempos * BATIDA; }
 
-/* ---------- Baratas correndo ---------- */
-const SVG_BARATA = '<svg viewBox="0 0 64 32"><g class="pernas" stroke="#2b1708" stroke-width="2" stroke-linecap="round"><path d="M20 12L12 4M30 11L26 2M40 12L46 3M20 20L12 28M30 21L26 30M40 20L46 29"/></g><path d="M56 12Q62 6 64 2M56 20Q62 26 64 30" stroke="#2b1708" stroke-width="1.5" fill="none"/><ellipse cx="32" cy="16" rx="24" ry="9" fill="#6b3a12" stroke="#2b1708" stroke-width="1.5"/><path d="M32 7V25" stroke="#2b1708" stroke-width="1.5"/><ellipse cx="26" cy="12" rx="9" ry="2.5" fill="rgba(255,255,255,.22)"/><ellipse cx="53" cy="16" rx="7" ry="6" fill="#8a4b17" stroke="#2b1708" stroke-width="1.2"/><circle cx="56" cy="13.5" r="1.4" fill="#fff"/><circle cx="56" cy="18.5" r="1.4" fill="#fff"/></svg>';
-function barata(){
-  const el = document.createElement("div"); el.className = "barata"; el.innerHTML = SVG_BARATA;
-  const W = innerWidth, H = innerHeight, m = 80, lado = Math.random()*4 | 0;
-  let x0, y0, x1, y1;
-  if(lado < 2){ y0 = Math.random()*H; y1 = Math.random()*H; x0 = lado ? W+m : -m; x1 = lado ? -m : W+m; }
-  else { x0 = Math.random()*W; x1 = Math.random()*W; y0 = lado === 2 ? -m : H+m; y1 = lado === 2 ? H+m : -m; }
-  const ang = Math.atan2(y1-y0, x1-x0) * 180 / Math.PI;
-  const f = (x, y) => `translate(${x}px,${y}px) rotate(${ang}deg)`;
+      const total = t - inicio;
+      for (let b = 0; b < total / BATIDA; b++) {
+        tabla(inicio + b * BATIDA, b % 2 === 0);
+        if (b % 4 === 3) tabla(inicio + b * BATIDA + BATIDA / 2, false);
+      }
+      timerFala = setTimeout(falar, total * 1000 - 300);
+      timerLoop = setTimeout(() => { if (tocando) this.musica(); }, total * 1000 + 4000);
+    },
+
+    /* Abaixa ou volta o volume da música (1 = normal) */
+    volume(fator) {
+      if (saida) saida.gain.value = VOLUME * fator;
+      if (arquivo) arquivo.volume = fator;
+    },
+
+    bip(f, d, tipo = "square", pico = .1) {
+      voz({ tipo, f, f2: f * .7, glide: d, t: contexto().currentTime, dur: d, pico });
+    },
+
+    aplauso() {
+      const c = contexto(), t = c.currentTime;
+      const buf = c.createBuffer(1, Math.floor(c.sampleRate * .05), c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / d.length);
+      for (let i = 0; i < 16; i++) {
+        const src = c.createBufferSource(), g = c.createGain();
+        src.buffer = buf; g.gain.value = .35;
+        src.connect(g).connect(c.destination);
+        src.start(t + i * .07 + Math.random() * .05);
+      }
+    },
+  };
+})();
+
+/* =====================================================================
+   FX: explosões e confete no canvas (o laço só roda enquanto há partículas)
+   ===================================================================== */
+const Fx = (() => {
+  const cv = $("fx"), ctx = cv.getContext("2d");
+  const MAX = 700;
+  let particulas = [], rodando = false;
+
+  function ajustar() {
+    const dpr = devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener("resize", ajustar);
+  ajustar();
+
+  function ligar() {
+    if (particulas.length > MAX) particulas.splice(0, particulas.length - MAX);
+    if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+  }
+
+  function quadro() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    particulas = particulas.filter((p) => p.vida > 0);
+    for (const p of particulas) {
+      p.x += p.vx; p.y += p.vy;
+      if (!p.confete) { p.vy += .06; p.vx *= .99; }
+      p.vida -= p.confete ? .004 : .014;
+      ctx.globalAlpha = Math.min(1, p.vida);
+      ctx.fillStyle = p.cor;
+      ctx.fillRect(p.x, p.y, p.r * (p.confete ? 1.6 : 1), p.r);
+    }
+    ctx.globalAlpha = 1;
+    if (particulas.length) requestAnimationFrame(quadro); else rodando = false;
+  }
+
+  return {
+    explodir(x, y, cor, n = 70) {
+      for (let i = 0; i < n; i++) {
+        const ang = Math.random() * Math.PI * 2, vel = rand(1.5, 6.5);
+        particulas.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, vida: 1, cor: cor || sortear(CONFIG.cores), r: rand(2, 4.5) });
+      }
+      ligar();
+    },
+    confete() {
+      for (let i = 0; i < 90; i++) {
+        particulas.push({ x: rand(0, innerWidth), y: -10, vx: rand(-1, 1), vy: rand(2, 5), vida: 1.6, cor: sortear(CONFIG.cores), r: rand(3, 6), confete: true });
+      }
+      ligar();
+    },
+  };
+})();
+
+/* =====================================================================
+   BALÕES, PIADAS E FOGOS
+   ===================================================================== */
+function mostrarPiada(x, y) {
+  const el = document.createElement("div");
+  el.className = "piada";
+  el.textContent = sortear(CONFIG.piadas);
+  el.style.left = Math.max(10, Math.min(x - 70, innerWidth - 230)) + "px";
+  el.style.top = Math.max(10, y - 20) + "px";
   document.body.appendChild(el);
-  el.animate([{transform:f(x0,y0)},{transform:f(x1,y1)}], {duration: 2500 + Math.random()*2500, easing:"linear"}).onfinish = ()=>el.remove();
-  el.addEventListener("pointerdown", ()=>{
-    const r = el.getBoundingClientRect(); explodir(r.left+28, r.top+14, "#8a4b17", 30);
-    if(!mudo) bip(150, ctxA().currentTime, .12, "square", .2);
+  setTimeout(() => el.remove(), 2600);
+}
+
+function criarBalao() {
+  const el = document.createElement("div"), cor = sortear(CONFIG.cores);
+  el.className = "balao";
+  el.style.cssText = `--cor:${cor};--dx:${rand(-80, 80)}px;--dur:${rand(7, 13)}s;left:${rand(0, Math.max(0, innerWidth - 60))}px`;
+  el.addEventListener("pointerdown", () => {
+    const r = el.getBoundingClientRect();
+    Fx.explodir(r.left + 28, r.top + 35, cor, 40);
+    mostrarPiada(r.left, r.top);
+    el.remove();
+  });
+  el.addEventListener("animationend", () => el.remove());
+  $("baloes").appendChild(el);
+}
+
+function lancarFogo() {
+  Fx.explodir(innerWidth * rand(.15, .85), innerHeight * rand(.12, .52));
+}
+
+/* =====================================================================
+   BARATAS CORRENDO PELA TELA
+   ===================================================================== */
+const SVG_BARATA =
+  '<svg viewBox="0 0 64 32" aria-hidden="true">' +
+  '<g class="pernas" stroke="#2b1708" stroke-width="2" stroke-linecap="round"><path d="M20 12L12 4M30 11L26 2M40 12L46 3M20 20L12 28M30 21L26 30M40 20L46 29"/></g>' +
+  '<path d="M56 12Q62 6 64 2M56 20Q62 26 64 30" stroke="#2b1708" stroke-width="1.5" fill="none"/>' +
+  '<ellipse cx="32" cy="16" rx="24" ry="9" fill="#6b3a12" stroke="#2b1708" stroke-width="1.5"/>' +
+  '<path d="M32 7V25" stroke="#2b1708" stroke-width="1.5"/>' +
+  '<ellipse cx="26" cy="12" rx="9" ry="2.5" fill="rgba(255,255,255,.22)"/>' +
+  '<ellipse cx="53" cy="16" rx="7" ry="6" fill="#8a4b17" stroke="#2b1708" stroke-width="1.2"/>' +
+  '<circle cx="56" cy="13.5" r="1.4" fill="#fff"/><circle cx="56" cy="18.5" r="1.4" fill="#fff"/></svg>';
+
+function criarBarata() {
+  const el = document.createElement("div");
+  el.className = "barata";
+  el.innerHTML = SVG_BARATA;
+
+  // Sai de um lado da tela e atravessa até o lado oposto
+  const W = innerWidth, H = innerHeight, margem = 80, lado = Math.floor(Math.random() * 4);
+  let x0, y0, x1, y1;
+  if (lado < 2) {                     // esquerda <-> direita
+    y0 = rand(0, H); y1 = rand(0, H);
+    x0 = lado ? W + margem : -margem; x1 = lado ? -margem : W + margem;
+  } else {                            // cima <-> baixo
+    x0 = rand(0, W); x1 = rand(0, W);
+    y0 = lado === 2 ? -margem : H + margem; y1 = lado === 2 ? H + margem : -margem;
+  }
+  const ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  const pos = (x, y) => `translate(${x}px,${y}px) rotate(${ang}deg)`;
+
+  document.body.appendChild(el);
+  el.animate([{ transform: pos(x0, y0) }, { transform: pos(x1, y1) }], { duration: rand(2500, 5000), easing: "linear" })
+    .onfinish = () => el.remove();
+
+  el.addEventListener("pointerdown", () => {
+    const r = el.getBoundingClientRect();
+    Fx.explodir(r.left + 28, r.top + 14, "#8a4b17", 30);
+    Som.bip(150, .12, "square", .2);
     el.remove();
   });
 }
-let bandoBaratas;
-function iniciarBaratas(){
-  clearInterval(bandoBaratas);
-  for(let i=0;i<8;i++) setTimeout(barata, i*200);
-  bandoBaratas = setInterval(barata, reduzir ? 2500 : 700);
+
+/* =====================================================================
+   BOLO COM VELAS (toque nas velas ou sopre no microfone)
+   ===================================================================== */
+const textoBolo = (msg) => { $("boloTxt").textContent = msg; };
+
+function montarBolo() {
+  const vela = '<button class="vela" type="button" aria-label="Apagar vela"><span class="chama"></span></button>';
+  $("bolo").innerHTML = `<div class="velas">${vela.repeat(CONFIG.velas)}</div><div class="bolo-corpo"></div>`;
+  textoBolo("Faça um pedido e apague as velas: toque nelas ou sopre no microfone 🎤");
 }
 
-/* ---------- Fluxo ---------- */
-let nomeAtual = "";
-function festa(modo){
-  let nome = "Zé Barata", titulo = "Feliz aniversário,";
-  nomeAtual = nome; aplauso(); montarBolo(); iniciarBaratas();
-  $("titulo").textContent = titulo;
-  $("nome").style.display = nome ? "" : "none";
-  $("inicio").style.display = "none";
-  $("festa").style.display = "block";
-  $("nome").textContent = nome;
-  $("nome").classList.remove("pop"); void $("nome").offsetWidth; $("nome").classList.add("pop");
-  digitar(mensagem(nome));
-  iniciarBaloes(); iniciarFogos(); confete();
-  explodir(innerWidth/2, innerHeight*.3, null, 120);
-  tocar(nome);
+function verificarVelas() {
+  if (document.querySelector(".vela:not(.apagada)")) return;
+  Som.aplauso(); Fx.confete(); Fx.explodir(innerWidth / 2, innerHeight * .5, null, 120);
+  textoBolo("Pedido feito! Parabéns! 🎂✨");
 }
-$("sim").onclick = ()=>iniciar();
+
+function apagarVela(vela) {
+  if (vela.classList.contains("apagada")) return;
+  vela.classList.add("apagada");
+  Som.bip(900, .08, "sine", .15);
+  verificarVelas();
+}
+
+function apagarTodas() {
+  document.querySelectorAll(".vela").forEach((v) => v.classList.add("apagada"));
+  verificarVelas();
+}
+
+let ouvindo = false;
+async function soprar() {
+  if (ouvindo) return;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    textoBolo("Sem microfone: toque nas velas! 👆");
+    return;
+  }
+  ouvindo = true;
+  const c = Som.contexto(), analisador = c.createAnalyser();
+  analisador.fftSize = 512;
+  c.createMediaStreamSource(stream).connect(analisador);
+  const dados = new Uint8Array(analisador.fftSize), inicio = performance.now();
+
+  Som.volume(.1);                                   // abaixa a música para ouvir o sopro
+  textoBolo("Pode soprar! 💨");
+  const encerrar = () => { stream.getTracks().forEach((t) => t.stop()); Som.volume(1); ouvindo = false; };
+
+  (function ouvir() {
+    analisador.getByteTimeDomainData(dados);
+    let pico = 0;
+    for (const v of dados) pico = Math.max(pico, Math.abs(v - 128));
+    if (pico > 100) { encerrar(); apagarTodas(); }
+    else if (performance.now() - inicio < 15000) requestAnimationFrame(ouvir);
+    else { encerrar(); textoBolo("Não ouvi nada. Toque nas velas! 👆"); }
+  })();
+}
+
+/* =====================================================================
+   FLUXO: tela inicial -> suspense -> festa
+   ===================================================================== */
+let festaAtiva = false, digitando;
+const ciclos = [];
+
+function mostrarTela(id) {
+  for (const s of ["inicio", "suspense", "festa"]) $(s).hidden = s !== id;
+}
+
+function digitar(texto) {
+  clearInterval(digitando);
+  const el = $("msg");
+  if (reduzirMovimento) { el.textContent = texto; return; }
+  el.textContent = "";
+  let i = 0;
+  digitando = setInterval(() => {
+    el.textContent = texto.slice(0, ++i);
+    if (i >= texto.length) clearInterval(digitando);
+  }, 35);
+}
+
+/* Balões, fogos e baratas continuam chegando enquanto a festa está aberta */
+function iniciarCiclos() {
+  pararCiclos();
+  ciclos.push(
+    setInterval(criarBalao, 550),
+    setInterval(lancarFogo, 900),
+    setInterval(criarBarata, reduzirMovimento ? 2500 : 700),
+  );
+}
+function pararCiclos() { ciclos.splice(0).forEach(clearInterval); }
+
+/* Aba escondida: pausa os ciclos para não acumular balões e baratas */
+document.addEventListener("visibilitychange", () => {
+  if (!festaAtiva) return;
+  if (document.hidden) pararCiclos(); else iniciarCiclos();
+});
+
+function iniciarFesta() {
+  festaAtiva = true;
+  mostrarTela("festa");
+  $("titulo").textContent = CONFIG.titulo;
+  $("nome").textContent = CONFIG.nome;
+  digitar(CONFIG.mensagem.replaceAll("{nome}", CONFIG.nome));
+  montarBolo();
+
+  Som.aplauso();
+  Som.musica();
+  Fx.explodir(innerWidth / 2, innerHeight * .3, null, 120);
+  Fx.confete();
+  escalonar(criarBalao, 10, 150);
+  escalonar(criarBarata, 8, 200);
+  escalonar(lancarFogo, 4, 250);
+  iniciarCiclos();
+}
+
+async function abrirSurpresa() {
+  $("sim").disabled = true;
+  Som.preparar();                                   // precisa acontecer dentro do clique
+  mostrarTela("suspense");
+
+  let i = 0;
+  $("susTxt").textContent = CONFIG.suspense[0];
+  const troca = setInterval(() => {
+    $("susTxt").textContent = CONFIG.suspense[++i % CONFIG.suspense.length];
+    Som.bip(300 + i * 60, .08, "square", .1);
+  }, 750);
+
+  await esperar(3200);
+  clearInterval(troca);
+  iniciarFesta();
+}
+
+$("sim").addEventListener("click", abrirSurpresa);
+$("soprar").addEventListener("click", soprar);
+$("bolo").addEventListener("click", (e) => {
+  const vela = e.target.closest(".vela");
+  if (vela) apagarVela(vela);
+});
 </script>
 </body>
 </html>
