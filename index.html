@@ -1,9 +1,29 @@
-<!DOCTYPE html>
+.campo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input{flex:1 1 220px;font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:14px;border:3px solid var(--ouro);
+background:rgba(255,255,255,.08);color:var(--creme);outline:none}
+input::placeholder{color:rgba(255,243,214,.55)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;
+background:linear-gradient(135deg,var(--rosa),var(--ouro));color:#2a0a3a;transition:transform .15s}
+button:active{transform:scale(.95)}
+button.sec{background:rgba(255,255,255,.12);color:var(--creme)}
+#festa{display:none}
+#nome{font-size:clamp(2.4rem,11vw,4.6rem);font-weight:800;line-height:1;color:var(--ouro);
+text-shadow:0 0 24px rgba(255,61,139,.6);margin:6px 0 14px;word-break:break-word}
+#msg{font-size:clamp(1.1rem,4vw,1.4rem);line-height:1.5;min-height:9em;white-space:pre-wrap}
+.acoes{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.acoes button{background:rgba(255,255,255,.12);color:var(--creme);font-size:1rem;padding:8px 16px}
+.barata{position:fixed;left:0;top:0;z-index:5;width:56px;height:28px;cursor:pointer}
+.barata svg{display:block;width:100%;height:100%}
+.pernas{transform-box:fill-box;transform-origin:center;animation:perna .1s infinite alternate}
+@keyframes perna{to{transform:scaleX(.82) translateX(1.5px)}}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.barra{height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidd<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feliz Aniversário! 🎉</title>
+<title>Feliz Aniversário, Zé Barata! 🪳</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--noite:#1b1146;--noite2:#3a1670;--ouro:#ffb703;--rosa:#ff3d8b;--turq:#2ec4b6;--creme:#fff3d6}
@@ -22,23 +42,7 @@ pointer-events:auto;cursor:pointer;animation:subir linear forwards;box-shadow:in
 main{position:relative;z-index:4;width:min(560px,100%);text-align:center;margin:auto}
 h1{font-size:clamp(2rem,8vw,3.2rem);font-weight:800;line-height:1.1;color:var(--ouro)}
 .sub{margin:10px 0 22px;opacity:.85;font-size:1.1rem}
-.campo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-input{flex:1 1 220px;font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:14px;border:3px solid var(--ouro);
-background:rgba(255,255,255,.08);color:var(--creme);outline:none}
-input::placeholder{color:rgba(255,243,214,.55)}
-input:focus-visible,button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
-button{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;
-background:linear-gradient(135deg,var(--rosa),var(--ouro));color:#2a0a3a;transition:transform .15s}
-button:active{transform:scale(.95)}
-button.sec{background:rgba(255,255,255,.12);color:var(--creme)}
-#festa{display:none}
-#nome{font-size:clamp(2.4rem,11vw,4.6rem);font-weight:800;line-height:1;color:var(--ouro);
-text-shadow:0 0 24px rgba(255,61,139,.6);margin:6px 0 14px;word-break:break-word}
-#msg{font-size:clamp(1.1rem,4vw,1.4rem);line-height:1.5;min-height:9em;white-space:pre-wrap}
-.acoes{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.acoes button{background:rgba(255,255,255,.12);color:var(--creme);font-size:1rem;padding:8px 16px}
-.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
-.barra{height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px auto 0;max-width:360px}
+en;margin:6px auto 0;max-width:360px}
 .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--ouro),var(--rosa));transition:width 3s linear}
 #bolo{width:220px;margin:16px auto 0}
 .velas{display:flex;justify-content:space-around;padding:0 16px}
@@ -60,16 +64,15 @@ text-shadow:0 0 24px rgba(255,61,139,.6);margin:6px 0 14px;word-break:break-word
 
 <main>
   <section id="inicio">
-    <h1>Você por acaso é o Zaleski ou o Augustus?</h1>
-    <p class="sub">Se não, tchau pra você! Se sim, clique aqui embaixo!</p>
+    <h1>Tem uma surpresa para o Zé Barata! 🎁</h1>
+    <p class="sub">Cuidado com as baratas… clique para abrir!</p>
     <div class="campo">
-      <button id="sim">Sim, sou eu!</button>
-      <button id="nao" class="sec">Não</button>
+      <button id="sim">Abrir a surpresa</button>
     </div>
   </section>
 
   <section id="suspense" style="display:none">
-    <h1>Verificando identidade… 🔍</h1>
+    <h1>Procurando o Zé Barata… 🔦</h1>
     <p class="sub" id="susTxt"></p>
     <div class="barra"><i id="barraI"></i></div>
   </section>
@@ -96,7 +99,7 @@ const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Mensagem ---------- */
 function mensagem(n){
-  return `${n ? "Hoje o dia é todo seu, " + n + "!" : "Hoje não é o seu dia, e sim do aniversariante!"} 🎂\n\nQue a vida do anicersariante  seja cheia de alegria, saúde e paz. Que cada sonho vire realidade e que este novo ano traga conquistas, boas risadas e pessoas queridas por perto.\n\nVocê merece tudo de melhor! 🎉✨`;
+  return `${n ? "Hoje o dia é todo seu, " + n + "!" : "Hoje não é o seu dia, e sim do aniversariante!"} 🎂\n\nQue sua vida seja cheia de alegria, saúde e paz. Que cada sonho vire realidade e que este novo ano traga conquistas, boas risadas e pessoas queridas por perto.\n\nVocê merece tudo de melhor! 🎉✨`;
 }
 let digitando;
 function digitar(texto){
@@ -260,24 +263,8 @@ function aplauso(){
   }
 }
 
-/* ---------- Botão "Não" fujão ---------- */
-const fuja = ["Tem certeza? 🤨","Você está fugindo! 🏃","Clica no Sim, vai!","Quase pegou! 😜","Tá bom, pode clicar… 😏"];
-let fugas = 0, ultimaFuga = 0;
-function fugir(e){
-  if(fugas >= fuja.length || Date.now() - ultimaFuga < 300) return;
-  ultimaFuga = Date.now(); e.preventDefault();
-  const b = $("nao"); b.textContent = fuja[fugas++];
-  b.style.position = "fixed"; b.style.zIndex = 9;
-  b.style.left = (10 + Math.random()*Math.max(0, innerWidth - b.offsetWidth - 20)) + "px";
-  b.style.top  = (10 + Math.random()*Math.max(0, innerHeight - b.offsetHeight - 20)) + "px";
-  buzina();
-}
-$("nao").addEventListener("pointerenter", fugir);
-$("nao").addEventListener("pointerdown", fugir);
-function resetarNao(){ fugas = 0; const b = $("nao"); b.style.cssText = ""; b.textContent = "Não"; }
-
 /* ---------- Suspense ---------- */
-const checando = ["Analisando a cara de Zaleski… 🧐","Consultando o RG do Augustus… 🪪","Medindo o nível de zoeira… 📈","Quase lá… 🥁"];
+const checando = ["Procurando o Zé no meio das baratas… 🪳","Espantando as baratas… 🩴","Preparando o bolo… 🎂","Quase lá… 🥁"];
 function iniciar(modo){
   ctxA();
   if("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
@@ -293,13 +280,12 @@ function iniciar(modo){
 
 /* ---------- Piadas nos balões (troque pelas piadas reais do grupo!) ---------- */
 const piadas = [
-  "Zaleski já acordou? ☕",
-  "Quem paga o bolo hoje é o Augustus! 🍰",
-  "Mais um ano, zero dias de dieta 🍕",
+  "Zé Barata sobrevive a tudo! 🪳",
+  "Cuidado: já tem barata na festa! 😱",
+  "Quem paga o bolo é o Zé! 🍰",
+  "Nenhum chinelo conseguiu te pegar até hoje 🩴",
   "Hoje pode tudo, menos dividir o bolo 🎂",
-  "Quem não é Zaleski nem Augustus perdeu a piada 🤡",
-  "Idade é só número… um número bem grande 😂",
-  "Foi o Zaleski! Ou foi o Augustus? 🕵️"
+  "Idade é só número… um número bem grande 😂"
 ];
 function piada(x, y){
   const p = document.createElement("div"); p.className = "piada";
@@ -343,15 +329,36 @@ async function soprar(){
 }
 $("soprar").onclick = soprar;
 
+/* ---------- Baratas correndo ---------- */
+const SVG_BARATA = '<svg viewBox="0 0 64 32"><g class="pernas" stroke="#2b1708" stroke-width="2" stroke-linecap="round"><path d="M20 12L12 4M30 11L26 2M40 12L46 3M20 20L12 28M30 21L26 30M40 20L46 29"/></g><path d="M56 12Q62 6 64 2M56 20Q62 26 64 30" stroke="#2b1708" stroke-width="1.5" fill="none"/><ellipse cx="32" cy="16" rx="24" ry="9" fill="#6b3a12" stroke="#2b1708" stroke-width="1.5"/><path d="M32 7V25" stroke="#2b1708" stroke-width="1.5"/><ellipse cx="26" cy="12" rx="9" ry="2.5" fill="rgba(255,255,255,.22)"/><ellipse cx="53" cy="16" rx="7" ry="6" fill="#8a4b17" stroke="#2b1708" stroke-width="1.2"/><circle cx="56" cy="13.5" r="1.4" fill="#fff"/><circle cx="56" cy="18.5" r="1.4" fill="#fff"/></svg>';
+function barata(){
+  const el = document.createElement("div"); el.className = "barata"; el.innerHTML = SVG_BARATA;
+  const W = innerWidth, H = innerHeight, m = 80, lado = Math.random()*4 | 0;
+  let x0, y0, x1, y1;
+  if(lado < 2){ y0 = Math.random()*H; y1 = Math.random()*H; x0 = lado ? W+m : -m; x1 = lado ? -m : W+m; }
+  else { x0 = Math.random()*W; x1 = Math.random()*W; y0 = lado === 2 ? -m : H+m; y1 = lado === 2 ? H+m : -m; }
+  const ang = Math.atan2(y1-y0, x1-x0) * 180 / Math.PI;
+  const f = (x, y) => `translate(${x}px,${y}px) rotate(${ang}deg)`;
+  document.body.appendChild(el);
+  el.animate([{transform:f(x0,y0)},{transform:f(x1,y1)}], {duration: 2500 + Math.random()*2500, easing:"linear"}).onfinish = ()=>el.remove();
+  el.addEventListener("pointerdown", ()=>{
+    const r = el.getBoundingClientRect(); explodir(r.left+28, r.top+14, "#8a4b17", 30);
+    if(!mudo) bip(150, ctxA().currentTime, .12, "square", .2);
+    el.remove();
+  });
+}
+let bandoBaratas;
+function iniciarBaratas(){
+  clearInterval(bandoBaratas);
+  for(let i=0;i<8;i++) setTimeout(barata, i*200);
+  bandoBaratas = setInterval(barata, reduzir ? 2500 : 700);
+}
+
 /* ---------- Fluxo ---------- */
 let nomeAtual = "";
 function festa(modo){
-  let nome = "Zaleski e Augustus", titulo = "Parabéns,";
-  if(modo === "nao"){
-    titulo = "Parabéns ao aniversariante que não é você! 😂";
-    nome = "";
-  }
-  nomeAtual = nome; modo === "nao" ? risada() : aplauso(); montarBolo();
+  let nome = "Zé Barata", titulo = "Feliz aniversário,";
+  nomeAtual = nome; aplauso(); montarBolo(); iniciarBaratas();
   $("titulo").textContent = titulo;
   $("nome").style.display = nome ? "" : "none";
   $("inicio").style.display = "none";
@@ -363,8 +370,7 @@ function festa(modo){
   explodir(innerWidth/2, innerHeight*.3, null, 120);
   tocar(nome);
 }
-$("sim").onclick = ()=>iniciar("sim");
-$("nao").onclick = ()=>{ if(fugas >= fuja.length) iniciar("nao"); };
+$("sim").onclick = ()=>iniciar();
 </script>
 </body>
 </html>
